@@ -1,0 +1,16 @@
+# Repository di altri: si scaricano, non si copiano
+fabric-samples/
+smartmed-mvp/
+
+# Programmi e archivi scaricati
+keycloak-*/
+*.zip
+install-fabric.sh
+
+# Segreti: non devono mai finire su GitHub
+client.env
+.kcadm.config
+
+# File generati
+.venv/
+__pycache__/
