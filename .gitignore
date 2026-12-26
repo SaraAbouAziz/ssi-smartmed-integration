@@ -14,3 +14,7 @@ client.env
 # File generati
 .venv/
 __pycache__/
+ssi/ssi-blockchain-core/
+ssi/von-network/
+ssi/stato/
+ssi/logs/
