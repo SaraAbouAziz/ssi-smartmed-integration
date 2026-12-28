@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runs the whole SSI v3 + SmartMed test (steps 0-11 of guida_SSI_SmartMed.md).
+"""Runs the whole SSI v3 + SmartMed test, with live logs and attack tests.
 
 python3 automazione_ssi.py         start everything and run the test
 python3 automazione_ssi.py stop    switch everything off, keeping all the data
@@ -16,6 +16,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from pathlib import Path
 
 # ---------- Folders ----------
@@ -36,7 +37,10 @@ BRIDGE = "http://localhost:9090/verifyEmail"
 KEYCLOAK = "http://localhost:8080/auth"
 REALM = KEYCLOAK + "/realms/smartmed"
 ADMIN = KEYCLOAK + "/admin/realms/smartmed"
+TOKENS = REALM + "/protocol/openid-connect/token"
 API = "http://localhost:8000/api/v1/logs/"
+PORTS = {9000: "VON", 8021: "Issuer", 8031: "Holder", 8041: "Verifier",
+         9090: "Bridge", 8080: "Keycloak", 8000: "Django"}
 
 # ---------- Names and test data ----------
 FABRIC = ["orderer.example.com", "peer0.org1.example.com", "peer0.org2.example.com"]
@@ -56,19 +60,38 @@ GUEST = {
     "clearance_level": "Level-1-Low", "email": "ospite@example.com",
 }
 NOBODY = "nessuno@midiacom.uff.br"
+MAX_AGE, REVOCATION = 60, "off"
+EXCHANGE = "urn:ietf:params:oauth:grant-type:token-exchange"
+
+# ---------- Logs ----------
+RUN_LOG = LOGS / time.strftime("run_%Y-%m-%d_%H-%M-%S.log")
+FILTERS = {"keycloak": r"\[SSI\].*|Validating resource.*", "bridge": r"\[ponte\].*",
+           "django": r'"GET .*'}
 
 
 # ---------- Messages ----------
+def write(text):
+    print(text, flush=True)
+    with open(RUN_LOG, "a") as file:
+        file.write(text + "\n")
+
+
+def clean(text):
+    text = re.sub(r"\x1b\[[0-9;]*m", "", text).replace(str(Path.home()), "~")
+    return re.sub(r"eyJ[\w-]+\.[\w-]+\.[\w-]*", "<token hidden>", text)
+
+
 def title(text):
-    print(f"\n{'=' * 70}\n{text}\n{'=' * 70}", flush=True)
+    write(f"\n{'=' * 70}\n{text}\n{'=' * 70}")
 
 
 def say(tag, text):
-    print(f"  {'[' + tag + ']':<7}{text}", flush=True)
+    write(f"  {time.strftime('%H:%M:%S')} {'[' + tag + ']':<7}{clean(text)}")
 
 
 def fail(text):
     say("FAIL", text)
+    print(f"\n  The full log of this run is in {RUN_LOG}")
     sys.exit(1)
 
 
@@ -84,18 +107,29 @@ def load(name):
 
 def run(command, folder=None, env=None):
     say("RUN", " ".join(str(part) for part in command))
-    log = LOGS / "last_command.log"
-    with open(log, "w") as output:
-        result = subprocess.run(command, cwd=folder, env=env,
-                                stdout=output, stderr=subprocess.STDOUT)
-    text = log.read_text()
-    if result.returncode != 0:
-        print("\n".join(text.splitlines()[-15:]))
-        fail(f"the command stopped with error code {result.returncode}")
-    return text
+    process = subprocess.Popen(command, cwd=folder, env=env, text=True, errors="replace",
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    for line in process.stdout:
+        if line.strip():
+            say("LOG", "| " + line.rstrip())
+    code = process.wait()
+    if code != 0:
+        fail(f"the command stopped with error code {code}")
 
 
-def http(method, url, body=None, form=None, token=None):
+def http(method, url, body=None, form=None, token=None, show=True):
+    start = time.monotonic()
+    status, answer = send(method, url, body, form, token)
+    if show:
+        address = urllib.parse.urlsplit(url)
+        path = re.sub(r"([0-9a-f]{8})-[0-9a-f-]{27}", r"\1...", address.path)
+        time_ms = round((time.monotonic() - start) * 1000)
+        result = status if status else "no answer"
+        say("HTTP", f"{PORTS[address.port]:<9}{method} {path} -> {result} ({time_ms} ms)")
+    return status, answer
+
+
+def send(method, url, body, form, token):
     headers = {}
     data = None
     if body is not None:
@@ -121,19 +155,24 @@ def http(method, url, body=None, form=None, token=None):
 
 def api(method, url, body=None, form=None, token=None):
     status, answer = http(method, url, body, form, token)
-    if status not in (200, 201, 204):
+    if status not in (200, 201, 202, 204):
         fail(f"{method} {url} answered {status}: {answer}")
     return answer
 
 
 def wait_for(what, check, seconds):
     say("WAIT", f"{what} (max {seconds} seconds)")
-    end = time.monotonic() + seconds
-    while time.monotonic() < end:
+    start = time.monotonic()
+    next_message = 10
+    while time.monotonic() - start < seconds:
         result = check()
         if result:
+            say("OK", f"done after {time.monotonic() - start:.1f} seconds")
             return result
-        time.sleep(1)
+        if time.monotonic() - start > next_message:
+            say("WAIT", f"still waiting, {next_message} seconds passed")
+            next_message += 10
+        time.sleep(0.5)
     fail(f"time is over: {what}. Read the files in {LOGS}")
 
 
@@ -141,6 +180,20 @@ def port_open(port):
     with socket.socket() as test:
         test.settimeout(1)
         return test.connect_ex(("127.0.0.1", port)) == 0
+
+
+def log_sizes():
+    files = {name: LOGS / f"{name}.log" for name in FILTERS}
+    return {name: file.stat().st_size for name, file in files.items() if file.exists()}
+
+
+def show_logs(before):
+    time.sleep(0.5)
+    for name, size in before.items():
+        with open(LOGS / f"{name}.log", errors="replace") as file:
+            file.seek(size)
+            for line in re.findall(FILTERS[name], file.read()):
+                say("LOG", f"{name:<9}| {line}")
 
 
 def read_env(file):
@@ -165,13 +218,15 @@ def check_machine():
         if shutil.which(program) is None:
             fail(f"the program '{program}' is not installed")
     say("OK", "git, docker, bash, curl and jq are installed")
-    for name in ("smartmed.env", "client.env", "ponte_fabric.py", "prova.sh"):
+    for name in ("smartmed.env", "client.env", "ponte_fabric.py"):
         if not (KIT / name).exists():
             fail(f"{KIT / name} is missing: install SmartMed first")
     say("OK", "SmartMed is installed")
-    LOGS.mkdir(parents=True, exist_ok=True)
+    if not (SSI / "SsiProofAuthenticator.java").exists():
+        fail(f"SsiProofAuthenticator.java is missing: copy it into {SSI}")
+    say("OK", "the source of the Keycloak component is here")
     STATE.mkdir(parents=True, exist_ok=True)
-    run(["docker", "info"])
+    run(["docker", "version", "--format", "Docker {{.Server.Version}}"])
     say("OK", "Docker is running")
     disk = shutil.disk_usage("/").free / 1024**3
     say("OK" if disk >= 5 else "WARN", f"free disk space: {disk:.1f} GB (5 or more is better)")
@@ -186,7 +241,7 @@ def download_code():
     clone("https://github.com/SaraAbouAziz/ssi-blockchain-core.git", CORE, "smartmed_SSI_v4")
     ignore = ROOT / ".gitignore"
     lines = ignore.read_text().splitlines() if ignore.exists() else []
-    for name in ("ssi-blockchain-core", "von-network", "stato", "logs"):
+    for name in ("ssi-blockchain-core", "von-network", "stato", "logs", "build"):
         if f"ssi/{name}/" not in lines:
             lines.append(f"ssi/{name}/")
     ignore.write_text("\n".join(lines) + "\n")
@@ -195,7 +250,7 @@ def download_code():
 
 # ---------- Step 2 ----------
 def ledger_ready():
-    status, answer = http("GET", LEDGER + "/status")
+    status, answer = http("GET", LEDGER + "/status", show=False)
     return status == 200 and answer["ready"]
 
 
@@ -223,7 +278,7 @@ def start_ledger():
         say("INFO", "building the VON images: this can take several minutes")
         run(["./manage", "build"], VON, von_env())
         if not von_images():
-            fail(f"the VON images were not created: read {LOGS / 'last_command.log'}")
+            fail("the VON images were not created: read the lines above")
     run(["./manage", "start"], VON, von_env())
     wait_for("the 4 ledger nodes are getting ready", ledger_ready, 120)
     say("OK", f"the ledger is ready: {LEDGER}")
@@ -232,7 +287,7 @@ def start_ledger():
 # ---------- Step 3 ----------
 def agents_ready():
     for agent in (ISSUER, HOLDER, VERIFIER):
-        status, answer = http("GET", agent + "/status/ready")
+        status, answer = http("GET", agent + "/status/ready", show=False)
         if status != 200 or not answer["ready"]:
             return False
     return True
@@ -295,7 +350,7 @@ def prepare_issuer():
 # ---------- Steps 5 and 6 ----------
 def active_connection(agent, invitation_id):
     url = f"{agent}/connections?state=active&invitation_msg_id={invitation_id}"
-    found = api("GET", url)["results"]
+    found = http("GET", url, show=False)[1]["results"]
     return found[0]["connection_id"] if found else None
 
 
@@ -321,7 +376,7 @@ def connect(agent, name, file):
 
 def has_license(cred_def_id, email):
     query = urllib.parse.quote(json.dumps({"cred_def_id": cred_def_id, "attr::email::value": email}))
-    return api("GET", f"{HOLDER}/credentials?wql={query}")["results"]
+    return http("GET", f"{HOLDER}/credentials?wql={query}", show=False)[1]["results"]
 
 
 def issue_license(connection, cred_def_id, person):
@@ -354,26 +409,42 @@ def ask_proof(connection, cred_def_id, email):
                            "restrictions": [{"cred_def_id": cred_def_id,
                                              "attr::email::value": email}]}},
                        "requested_predicates": {}}}})
-    url = f"{VERIFIER}/present-proof-2.0/records/{request['pres_ex_id']}"
+    number = request["pres_ex_id"]
+    seen = []
 
     def finished():
-        record = api("GET", url)
+        record = http("GET", f"{VERIFIER}/present-proof-2.0/records/{number}", show=False)[1]
+        if record["state"] not in seen:
+            seen.append(record["state"])
+            say("LOG", f"verifier | proof {number[:8]}: {record['state']}")
         return record if record["state"] in ("done", "abandoned") else None
 
     record = wait_for("the Holder is answering", finished, 30)
-    if record["state"] != "done" or record.get("verified") != "true":
-        say("INFO", f"no valid proof (state: {record['state']})")
-        return None
-    groups = record["by_format"]["pres"]["indy"]["requested_proof"]["revealed_attr_groups"]
-    values = {key: value["raw"] for key, value in groups["medico"]["values"].items()}
-    say("OK", f"proof verified: {values['role']}, {values['email']}")
-    return values
+    valid = record.get("verified") == "true"
+    if valid:
+        groups = record["by_format"]["pres"]["indy"]["requested_proof"]["revealed_attr_groups"]
+        for name, value in groups["medico"]["values"].items():
+            say("LOG", f"verifier | {name} = {value['raw']}")
+        say("OK", "the Verifier says: the proof is valid")
+    else:
+        say("INFO", "the Verifier says: there is no valid proof")
+    return number, valid
 
 
 # ---------- Step 8 ----------
+def running_pid(name):
+    pid = (load("pids.json") or {}).get(name)
+    command = Path(f"/proc/{pid}/cmdline")
+    if command.exists() and SERVICES[name] in command.read_text():
+        return pid
+    return None
+
+
 def start_service(name, port, command, folder, env):
     if port_open(port):
         say("SKIP", f"{name} is already running on port {port}")
+        if running_pid(name) is None:
+            say("INFO", f"you started {name} by hand: its logs are only in its terminal")
         return
     say("RUN", f"{name}: " + " ".join(str(part) for part in command))
     with open(LOGS / f"{name}.log", "w") as log:
@@ -384,112 +455,235 @@ def start_service(name, port, command, folder, env):
     save("pids.json", pids)
 
 
-def start_smartmed(client):
+def stop_service(name):
+    pid = running_pid(name)
+    if pid is None:
+        return False
+    os.killpg(pid, signal.SIGTERM)
+    wait_for(f"{name} is closing", lambda: running_pid(name) is None, 60)
+    return True
+
+
+def build_component(env):
+    source = SSI / "SsiProofAuthenticator.java"
+    jar = KIT / "keycloak-21.1.2/providers/ssi-proof.jar"
+    if jar.exists() and jar.stat().st_mtime > source.stat().st_mtime:
+        say("SKIP", "the Keycloak component is already compiled")
+        return False
+    build = SSI / "build"
+    services = build / "META-INF/services"
+    services.mkdir(parents=True, exist_ok=True)
+    (services / "org.keycloak.authentication.AuthenticatorFactory").write_text(
+        "ssi.SsiProofAuthenticator\n")
+    java = Path(env["JAVA_HOME"]) / "bin"
+    libraries = KIT / "keycloak-21.1.2/lib/lib"
+    run([java / "javac", "-cp", f"{libraries}/main/*:{libraries}/boot/*", "-d", build, source])
+    run([java / "jar", "--create", "--file", jar, "-C", build, "."])
+    say("OK", "the Keycloak component is compiled and installed")
+    return True
+
+
+def component_loaded(env):
+    url = ADMIN + "/authentication/authenticator-providers"
+    return "ssi-proof" in [item["id"] for item in api("GET", url, token=admin_token(env))]
+
+
+def start_smartmed():
     title("STEP 8 - Start SmartMed (Fabric, bridge, Keycloak, Django)")
     env = {**read_env(KIT / "smartmed.env"), "PYTHONUNBUFFERED": "1"}
     run(["docker", "start", *FABRIC])
     start_service("bridge", 9090, ["python3", KIT / "ponte_fabric.py"], KIT, env)
-    doctor = {"email": DOCTOR["email"]}
+    doctor, guest = {"email": DOCTOR["email"]}, {"email": GUEST["email"]}
     wait_for("the smart contract is waking up",
              lambda: http("POST", BRIDGE, form=doctor) == (200, True), 90)
-    say("OK", "Fabric and the bridge answer")
+    if http("POST", BRIDGE, form=guest) != (200, False):
+        fail("the smart contract should say no to the guest")
+    say("OK", "the smart contract says yes to the doctor and no to the guest")
+    rebuilt = build_component(env)
+    if port_open(8080) and (rebuilt or not component_loaded(env)):
+        say("INFO", "Keycloak must restart to load the component")
+        if not stop_service("keycloak"):
+            fail("you started Keycloak by hand: press Ctrl+C in its terminal and run this again")
     start_service("keycloak", 8080,
                   [KIT / "keycloak-21.1.2/bin/kc.sh", "start-dev", "--http-relative-path=/auth",
-                   "--http-host=127.0.0.1", "--features=token-exchange"], KIT, env)
-    wait_for("Keycloak is starting", lambda: http("GET", REALM)[0] == 200, 180)
-    status, _ = http("POST", REALM + "/protocol/openid-connect/token",
-                     form={**client, "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange"})
-    if status == 501:
-        fail("Keycloak runs without token-exchange: "
-             "stop it (Ctrl+C in its terminal) and run this script again")
-    say("OK", "Keycloak answers and token-exchange is active")
+                   "--http-host=127.0.0.1"], KIT, env)
+    wait_for("Keycloak is starting", lambda: http("GET", REALM, show=False)[0] == 200, 180)
+    say("OK", "Keycloak answers")
     django = KIT / "smartmed-mvp/django_app"
     start_service("django", 8000, [django / ".venv/bin/python", "manage.py", "runserver"], django, env)
-    wait_for("Django is starting", lambda: http("GET", API)[0] == 401, 60)
-    say("OK", "Django answers")
-    output = run([KIT / "prova.sh"], KIT, env)
-    codes = re.findall(r"HTTP (\d+)", output)
-    if codes != ["200", "403", "401"]:
-        fail(f"SmartMed alone should answer 200, 403, 401 but answered {codes}")
-    say("OK", "SmartMed alone works: doctor 200, guest 403, no token 401")
+    wait_for("Django is starting", lambda: http("GET", API, show=False)[0] == 401, 60)
+    say("OK", "Django answers, and refuses who has no token (401)")
 
 
 # ---------- Step 9 ----------
-def give_roles():
-    title("STEP 9 - Allow smartmed-app to ask for a token on behalf of a user")
-    env = read_env(KIT / "smartmed.env")
-    admin = api("POST", KEYCLOAK + "/realms/master/protocol/openid-connect/token",
-                form={"grant_type": "password", "client_id": "admin-cli",
-                      "username": env["KEYCLOAK_ADMIN"],
-                      "password": env["KEYCLOAK_ADMIN_PASSWORD"]})["access_token"]
-    app = api("GET", ADMIN + "/clients?clientId=smartmed-app", token=admin)[0]["id"]
+def admin_token(env):
+    return api("POST", KEYCLOAK + "/realms/master/protocol/openid-connect/token",
+               form={"grant_type": "password", "client_id": "admin-cli",
+                     "username": env["KEYCLOAK_ADMIN"],
+                     "password": env["KEYCLOAK_ADMIN_PASSWORD"]})["access_token"]
+
+
+def remove_roles(admin, app):
     manager = api("GET", ADMIN + "/clients?clientId=realm-management", token=admin)[0]["id"]
     user = api("GET", f"{ADMIN}/clients/{app}/service-account-user", token=admin)["id"]
     url = f"{ADMIN}/users/{user}/role-mappings/clients/{manager}"
-    present = [role["name"] for role in api("GET", url, token=admin)]
-    missing = [name for name in ("impersonation", "view-users") if name not in present]
-    if not missing:
-        say("SKIP", "the roles impersonation and view-users are already there")
-        return
-    roles = [api("GET", f"{ADMIN}/clients/{manager}/roles/{name}", token=admin) for name in missing]
-    api("POST", url, roles, token=admin)
-    say("OK", "roles added: " + ", ".join(missing))
+    roles = [role for role in api("GET", url, token=admin)
+             if role["name"] in ("impersonation", "view-users")]
+    if roles:
+        api("DELETE", url, roles, token=admin)
+        say("OK", "removed the dangerous roles: " + ", ".join(role["name"] for role in roles))
+    else:
+        say("SKIP", "smartmed-app has no dangerous roles")
+
+
+def configure_keycloak(cred_def_id):
+    title("STEP 9 - Keycloak will check the SSI proof by itself")
+    admin = admin_token(read_env(KIT / "smartmed.env"))
+    client = api("GET", ADMIN + "/clients?clientId=smartmed-app", token=admin)[0]
+    remove_roles(admin, client["id"])
+    flows = ADMIN + "/authentication/flows"
+    steps = flows + "/ssi-login/executions"
+    if "ssi-login" not in [flow["alias"] for flow in api("GET", flows, token=admin)]:
+        api("POST", flows, {"alias": "ssi-login", "providerId": "basic-flow",
+                            "topLevel": True, "builtIn": False}, token=admin)
+        api("POST", steps + "/execution", {"provider": "ssi-proof"}, token=admin)
+        say("OK", "new login flow created: ssi-login")
+    step = api("GET", steps, token=admin)[0]
+    step["requirement"] = "REQUIRED"
+    api("PUT", steps, step, token=admin)
+    settings = {"alias": "ssi-settings", "config": {
+        "verifier_url": VERIFIER, "cred_def_id": cred_def_id, "max_age_seconds": str(MAX_AGE), "revocation_url": REVOCATION}}
+    saved = step.get("authenticationConfig")
+    if saved:
+        api("PUT", f"{ADMIN}/authentication/config/{saved}", {"id": saved, **settings}, token=admin)
+    else:
+        api("POST", f"{ADMIN}/authentication/executions/{step['id']}/config", settings, token=admin)
+    say("OK", f"accepted license: {cred_def_id}")
+    say("OK", f"a proof expires after {MAX_AGE} seconds and works only once")
+    flow = [item for item in api("GET", flows, token=admin) if item["alias"] == "ssi-login"][0]
+    client["authenticationFlowBindingOverrides"] = {"direct_grant": flow["id"]}
+    api("PUT", f"{ADMIN}/clients/{client['id']}", client, token=admin)
+    say("OK", "direct login on smartmed-app: no more password, only an SSI proof")
 
 
 # ---------- Steps 10 and 11 ----------
-def token_for(email, client):
-    url = REALM + "/protocol/openid-connect/token"
-    service = api("POST", url, form={**client, "grant_type": "client_credentials"})["access_token"]
-    say("OK", "15a. SmartMed got its own token")
-    query = urllib.parse.urlencode({"email": email, "exact": "true"})
-    users = api("GET", f"{ADMIN}/users?{query}", token=service)
-    if not users:
-        say("INFO", f"no Keycloak user has the email {email}")
-        return None
-    name = users[0]["username"]
-    answer = api("POST", url, form={
-        **client, "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
-        "subject_token": service, "requested_subject": name})
-    say("OK", f"15b. token received on behalf of '{name}', without a password")
-    return answer["access_token"]
+def ask_token(client, form):
+    status, answer = http("POST", TOKENS, form={**client, **form})
+    if status == 200:
+        return answer["access_token"]
+    say("INFO", f"Keycloak refuses: {answer.get('error_description') or answer['error']}")
+    return None
+
+
+def token_for(number, client):
+    say("INFO", f"15. the gateway sends to Keycloak only the proof number {number[:8]}...")
+    return ask_token(client, {"grant_type": "password", "scope": "openid email",
+                              "pres_ex_id": number})
 
 
 def enter_smartmed(connection, cred_def_id, email, client):
-    proof = ask_proof(connection, cred_def_id, email)
-    if proof is None:
-        say("INFO", "without a valid proof Keycloak is never contacted")
-        return "no token"
-    token = token_for(proof["email"], client)
+    number, _ = ask_proof(connection, cred_def_id, email)
+    before = log_sizes()
+    token = token_for(number, client)
     if token is None:
-        return "no token"
+        show_logs(before)
+        return number, "no token"
+    say("OK", "Keycloak gave a token, without a password")
+    say("INFO", "16. the gateway sends the token to the Holder on the encrypted channel")
     api("POST", f"{VERIFIER}/connections/{connection}/send-message", {"content": token})
-    say("OK", "16.  token sent to the Holder on the encrypted channel")
+    say("INFO", "the doctor's app calls SmartMed with the token")
     status, answer = http("GET", API, token=token)
+    show_logs(before)
     say("INFO", f"SmartMed answers: HTTP {status} {answer}")
-    return str(status)
+    return number, str(status)
+
+
+# ---------- Step 12 ----------
+def try_token(client, form):
+    before = log_sizes()
+    token = ask_token(client, form)
+    show_logs(before)
+    return "no token" if token is None else "GOT A TOKEN"
+
+
+def false_license(connection):
+    saved = load("creddef_false.json")
+    if saved is None or not saved["credential_definition_id"].startswith(load("did.json")["result"]["did"]):
+        saved = api("POST", ISSUER + "/credential-definitions",
+                    {"schema_id": load("schema.json")["schema_id"], "support_revocation": False,
+                     "tag": "false_license"})
+        save("creddef_false.json", saved)
+    issue_license(connection, saved["credential_definition_id"], DOCTOR)
+    return saved["credential_definition_id"]
+
+
+def attack(client, issuer_connection, verifier_connection, used_proof, old_proof, old_time):
+    title("STEP 12 - Attacks by somebody who stole the secret of smartmed-app")
+    proof = {"grant_type": "password", "scope": "openid email"}
+    results = []
+
+    write("\n  Attack 1: use only the secret")
+    service = ask_token(client, {"grant_type": "client_credentials"})
+    before = log_sizes()
+    status, _ = http("GET", API, token=service)
+    show_logs(before)
+    results.append(("only the secret", "403", str(status)))
+
+    write("\n  Attack 2: ask for the token of the doctor (it worked before)")
+    result = try_token(client, {"grant_type": EXCHANGE, "subject_token": service,
+                                "requested_subject": "medico"})
+    results.append(("token of another user", "no token", result))
+
+    write("\n  Attack 3: read the list of the users (it worked before)")
+    status, _ = http("GET", ADMIN + "/users", token=service)
+    results.append(("list of the users", "403", str(status)))
+
+    write("\n  Attack 4: use the name and the password of the doctor (it worked before)")
+    result = try_token(client, {**proof, "username": "medico", "password": "prova"})
+    results.append(("password of the doctor", "no token", result))
+
+    write("\n  Attack 5: invent the number of a proof")
+    result = try_token(client, {**proof, "pres_ex_id": str(uuid.uuid4())})
+    results.append(("invented proof", "no token", result))
+
+    write("\n  Attack 6: use again the proof that the doctor already used")
+    result = try_token(client, {**proof, "pres_ex_id": used_proof})
+    results.append(("proof used twice", "no token", result))
+
+    write("\n  Attack 7: a license of the doctor signed with another key")
+    say("INFO", "we suppose that the Verifier is deceived: only Keycloak can stop it")
+    number, _ = ask_proof(verifier_connection, false_license(issuer_connection), DOCTOR["email"])
+    result = try_token(client, {**proof, "pres_ex_id": number})
+    results.append(("false license", "no token", result))
+
+    write("\n  Attack 8: use an old proof, never used (the one of step 7)")
+    missing = MAX_AGE + 2 - (time.monotonic() - old_time)
+    if missing > 0:
+        say("WAIT", f"{missing:.0f} seconds, so that the proof becomes old")
+        time.sleep(missing)
+    result = try_token(client, {**proof, "pres_ex_id": old_proof})
+    results.append(("old proof", "no token", result))
+    return results
 
 
 def report(results):
     title("FINAL REPORT")
-    print(f"  {'WHO':<27}{'EXPECTED':<12}{'RESULT':<12}TEST")
-    for email, expected, result in results:
-        print(f"  {email:<27}{expected:<12}{result:<12}{'PASS' if expected == result else 'FAILED'}")
-    if all(expected == result for _, expected, result in results):
-        print("\n  ALL TESTS PASSED: the SSI is integrated in SmartMed.")
-        print("  To switch everything off: python3 automazione_ssi.py stop")
-    else:
-        print("\n  SOME TESTS FAILED: read the messages above and the files in ssi/logs/")
+    write(f"  {'TEST':<27}{'EXPECTED':<12}{'RESULT':<14}OUTCOME")
+    for name, expected, result in results:
+        write(f"  {name:<27}{expected:<12}{result:<14}{'PASS' if expected == result else 'FAILED'}")
+    passed = sum(expected == result for _, expected, result in results)
+    write(f"\n  {passed} tests passed out of {len(results)}")
+    write(f"  Full log of this run: {RUN_LOG}")
+    if passed < len(results):
         sys.exit(1)
+    write("  To switch everything off: python3 automazione_ssi.py stop")
 
 
 # ---------- Stop ----------
 def stop_all():
     title("STOP - Switch everything off (no data is deleted)")
-    LOGS.mkdir(parents=True, exist_ok=True)
-    for name, pid in (load("pids.json") or {}).items():
-        process = Path(f"/proc/{pid}/cmdline")
-        if process.exists() and SERVICES[name] in process.read_text():
-            os.killpg(pid, signal.SIGTERM)
+    for name in SERVICES:
+        if stop_service(name):
             say("OK", f"{name} stopped")
         else:
             say("SKIP", f"{name} is not running, or you started it by hand (use Ctrl+C there)")
@@ -501,6 +695,7 @@ def stop_all():
 
 # ---------- Main ----------
 def main():
+    LOGS.mkdir(parents=True, exist_ok=True)
     if sys.argv[1:] == ["stop"]:
         stop_all()
         return
@@ -520,27 +715,30 @@ def main():
     verifier_connection = connect(VERIFIER, "Verifier", "invito_verifier.json")
 
     title("STEP 7 - The SSI works alone: request and check a proof")
-    if ask_proof(verifier_connection, cred_def_id, DOCTOR["email"]) is None:
+    old_proof, valid = ask_proof(verifier_connection, cred_def_id, DOCTOR["email"])
+    old_time = time.monotonic()
+    if not valid:
         fail("the doctor's proof is not valid")
 
     secrets = read_env(KIT / "client.env")
     client = {"client_id": secrets["CLIENT_ID"], "client_secret": secrets["CLIENT_SECRET"]}
-    start_smartmed(client)
-    give_roles()
+    start_smartmed()
+    configure_keycloak(cred_def_id)
 
     title("STEP 10 - The doctor enters SmartMed with the SSI")
-    doctor = enter_smartmed(verifier_connection, cred_def_id, DOCTOR["email"], client)
+    used_proof, doctor = enter_smartmed(verifier_connection, cred_def_id, DOCTOR["email"], client)
 
     title("STEP 11 - Negative tests")
-    print("  Test A: somebody without a license")
-    nobody = enter_smartmed(verifier_connection, cred_def_id, NOBODY, client)
-    print("  Test B: a guest with a real license, but from another domain")
+    write("\n  Test A: somebody without a license")
+    _, nobody = enter_smartmed(verifier_connection, cred_def_id, NOBODY, client)
+    write("\n  Test B: a guest with a real license, but from another domain")
     issue_license(issuer_connection, cred_def_id, GUEST)
-    guest = enter_smartmed(verifier_connection, cred_def_id, GUEST["email"], client)
+    _, guest = enter_smartmed(verifier_connection, cred_def_id, GUEST["email"], client)
 
+    attacks = attack(client, issuer_connection, verifier_connection, used_proof, old_proof, old_time)
     report([(DOCTOR["email"], "200", doctor),
             (NOBODY, "no token", nobody),
-            (GUEST["email"], "403", guest)])
+            (GUEST["email"], "403", guest), *attacks])
 
 
 if __name__ == "__main__":

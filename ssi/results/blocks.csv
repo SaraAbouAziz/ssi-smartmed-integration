@@ -1,0 +1,11 @@
+block,time,transaction,email,decision,event,signatures,state
+60,2026-12-28T13:37:16.976066079Z,72ae98b3ec25aa58,medico@midiacom.uff.br,true,pepAccessPermitted,2,VALID
+61,2026-12-28T13:37:19.075743697Z,9494de2959b10685,ospite@example.com,false,pepAccessDenied,2,VALID
+62,2026-12-28T13:37:21.152059417Z,d5afeb1c5545c72b,medico@midiacom.uff.br,true,pepAccessPermitted,2,VALID
+63,2026-12-28T13:37:23.233353987Z,0d8befed1c0c3376,ospite@example.com,false,pepAccessDenied,2,VALID
+64,2026-12-28T13:37:25.324116323Z,744ce9f9d7056208,medico@midiacom.uff.br,true,pepAccessPermitted,2,VALID
+65,2026-12-28T13:37:27.413483859Z,946ce4274d4c26f4,ospite@example.com,false,pepAccessDenied,2,VALID
+66,2026-12-28T13:37:29.515265016Z,613050a0aaee1bf7,medico@midiacom.uff.br,true,pepAccessPermitted,2,VALID
+67,2026-12-28T13:37:31.604425975Z,01b1b8dfa381466c,ospite@example.com,false,pepAccessDenied,2,VALID
+68,2026-12-28T13:37:33.693501171Z,1591b4013eba80b1,medico@midiacom.uff.br,true,pepAccessPermitted,2,VALID
+69,2026-12-28T13:37:35.784854358Z,9490bd84a7e19076,ospite@example.com,false,pepAccessDenied,2,VALID

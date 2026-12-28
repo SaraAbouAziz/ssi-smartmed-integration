@@ -1,0 +1,27 @@
+# "docker compose" adds this file to docker-compose.yaml by itself, when they are together.
+# It gives the project what it needs to revoke a license.
+services:
+  issuer:
+    environment:
+      ACAPY_TAILS_SERVER_BASE_URL: http://ssi-revocation:6543/files
+    volumes:
+      - issuer-wallet:/home/aries/.acapy_agent
+      - issuer-tails:/home/aries/.indy_client
+
+  revocation:
+    image: ghcr.io/openwallet-foundation/acapy-agent:1.6.3
+    container_name: ssi-revocation
+    entrypoint: ["python3", "/revocation_server.py"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:6543:6543"
+    volumes:
+      - ./revocation_server.py:/revocation_server.py:ro
+      - revocation-files:/home/aries/.indy_client
+    restart: on-failure
+
+volumes:
+  issuer-wallet:
+  issuer-tails:
+  revocation-files:
