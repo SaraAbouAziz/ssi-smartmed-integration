@@ -1,0 +1,551 @@
+group,step,turn,ms
+login,request,1,9.543981999740936
+login,proof,1,165.117229000316
+login,token,1,41.39549600222381
+login,message,1,5.012214998714626
+login,smartmed,1,2097.452093999891
+login,total,1,2318.5210160008864
+login,request,2,11.23004100372782
+login,proof,2,220.80770100001246
+login,token,2,54.65728800481884
+login,message,2,4.283142996428069
+login,smartmed,2,2095.5452579946723
+login,total,2,2386.5234309996595
+login,request,3,9.260638005798683
+login,proof,3,184.4184240035247
+login,token,3,53.28057100268779
+login,message,3,6.866702999104746
+login,smartmed,3,2118.1115879953722
+login,total,3,2371.937924006488
+login,request,4,7.685425000090618
+login,proof,4,166.5956919969176
+login,token,4,46.16059300315101
+login,message,4,6.436223004129715
+login,smartmed,4,2088.5291359954863
+login,total,4,2315.407068999775
+login,request,5,9.754587998031639
+login,proof,5,198.156527003448
+login,token,5,55.16352499398636
+login,message,5,5.632529006106779
+login,smartmed,5,2087.4073730010423
+login,total,5,2356.114542002615
+login,request,6,9.876980002445634
+login,proof,6,166.35241500625852
+login,token,6,61.121660997741856
+login,message,6,7.040110998786986
+login,smartmed,6,2090.5906979969586
+login,total,6,2334.9818650021916
+login,request,7,10.311921003449243
+login,proof,7,175.9819819999393
+login,token,7,44.63160899467766
+login,message,7,5.16026600234909
+login,smartmed,7,2102.458885994565
+login,total,7,2338.5446639949805
+login,request,8,10.143542996956967
+login,proof,8,195.15748800040456
+login,token,8,52.93100899871206
+login,message,8,4.819052999664564
+login,smartmed,8,2086.049247001938
+login,total,8,2349.100339997676
+login,request,9,8.170319997589104
+login,proof,9,181.64987799536902
+login,token,9,63.29312099842355
+login,message,9,6.610570999328047
+login,smartmed,9,2097.6463970000623
+login,total,9,2357.370286990772
+login,request,10,11.662859003990889
+login,proof,10,160.48960300395265
+login,token,10,42.54002399829915
+login,message,10,4.083484003785998
+login,smartmed,10,2086.182901999564
+login,total,10,2304.9588720095926
+login,request,11,11.374458998034243
+login,proof,11,213.8583979976829
+login,token,11,57.495072003803216
+login,message,11,4.151435001404025
+login,smartmed,11,2091.6182759974618
+login,total,11,2378.497639998386
+login,request,12,7.872823996876832
+login,proof,12,176.12950100010494
+login,token,12,46.51008600194473
+login,message,12,5.285947998345364
+login,smartmed,12,2106.417290000536
+login,total,12,2342.215648997808
+login,request,13,10.644549001881387
+login,proof,13,186.73154299904127
+login,token,13,51.21749499812722
+login,message,13,5.320670999935828
+login,smartmed,13,2089.4228059987654
+login,total,13,2343.337063997751
+login,request,14,11.155277999932878
+login,proof,14,224.44188599911286
+login,token,14,58.46435800049221
+login,message,14,4.398073004267644
+login,smartmed,14,2088.9992770025856
+login,total,14,2387.458872006391
+login,request,15,9.775824000826105
+login,proof,15,188.25978700624546
+login,token,15,40.90072300459724
+login,message,15,5.4264630016405135
+login,smartmed,15,2103.1510180037003
+login,total,15,2347.5138150170096
+login,request,16,12.751629001286346
+login,proof,16,196.32869699853472
+login,token,16,36.26823399827117
+login,message,16,4.112405003979802
+login,smartmed,16,2091.649399000744
+login,total,16,2341.110364002816
+login,request,17,10.426248001749627
+login,proof,17,234.26574900076957
+login,token,17,58.91962099849479
+login,message,17,7.065078003506642
+login,smartmed,17,2122.0848680022755
+login,total,17,2432.761564006796
+login,request,18,11.065900995163247
+login,proof,18,187.55781700019725
+login,token,18,38.8934039947344
+login,message,18,5.880053999135271
+login,smartmed,18,2094.554978997621
+login,total,18,2337.9521549868514
+login,request,19,9.899162003421225
+login,proof,19,183.51713300216943
+login,token,19,48.23388699878706
+login,message,19,5.506688998138998
+login,smartmed,19,2089.24092399684
+login,total,19,2336.397794999357
+login,request,20,10.140013000636827
+login,proof,20,204.14549700217322
+login,token,20,50.72133600333473
+login,message,20,4.42153999756556
+login,smartmed,20,2091.3222360031796
+login,total,20,2360.75062200689
+login,request,21,11.461653004516847
+login,proof,21,157.57438000582624
+login,token,21,44.1069750013412
+login,message,21,7.663447999220807
+login,smartmed,21,2101.2860930059105
+login,total,21,2322.0925490168156
+login,request,22,10.955311001453083
+login,proof,22,177.4199720020988
+login,token,22,46.17379500268726
+login,message,22,6.072539996239357
+login,smartmed,22,2085.919608005497
+login,total,22,2326.5412260079756
+login,request,23,13.403263998043258
+login,proof,23,190.54244099970674
+login,token,23,57.050190000154544
+login,message,23,4.819847003091127
+login,smartmed,23,2089.3859269999666
+login,total,23,2355.2016690009623
+login,request,24,10.571233993687201
+login,proof,24,170.6581920007011
+login,token,24,36.18811399792321
+login,message,24,3.493870004604105
+login,smartmed,24,2103.5673890000908
+login,total,24,2324.4787989970064
+login,request,25,9.626181999919936
+login,proof,25,190.0860429959721
+login,token,25,41.00375399866607
+login,message,25,4.287210998882074
+login,smartmed,25,2081.977525005641
+login,total,25,2326.980714999081
+login,request,26,8.950279996497557
+login,proof,26,217.7999620034825
+login,token,26,56.4402589952806
+login,message,26,5.845576997671742
+login,smartmed,26,2092.5675410035183
+login,total,26,2381.6036189964507
+login,request,27,9.422768001968507
+login,proof,27,176.41180400096346
+login,token,27,46.57117299939273
+login,message,27,5.180040003324393
+login,smartmed,27,2086.4349370021955
+login,total,27,2324.0207220078446
+login,request,28,11.236594997171778
+login,proof,28,177.20465000456898
+login,token,28,38.15183199913008
+login,message,28,7.156847001169808
+login,smartmed,28,2080.849276993831
+login,total,28,2314.599200995872
+login,request,29,9.278227000322659
+login,proof,29,206.03889800258912
+login,token,29,50.67210999550298
+login,message,29,3.922524003428407
+login,smartmed,29,2093.57557399926
+login,total,29,2363.4873330011033
+login,request,30,7.5841699945158325
+login,proof,30,177.63892099901568
+login,token,30,37.30661499866983
+login,message,30,4.251292994013056
+login,smartmed,30,2095.2391079990775
+login,total,30,2322.020106985292
+login,request,31,9.936891998222563
+login,proof,31,169.47969700413523
+login,token,31,44.52759299601894
+login,message,31,4.690465997555293
+login,smartmed,31,2088.2880160061177
+login,total,31,2316.9226640020497
+login,request,32,12.234138004714623
+login,proof,32,206.10056000441546
+login,token,32,62.44108499959111
+login,message,32,7.7185960035421886
+login,smartmed,32,2092.920477996813
+login,total,32,2381.4148570090765
+login,request,33,11.315559000649955
+login,proof,33,178.2587159977993
+login,token,33,47.583137995388824
+login,message,33,5.281090001517441
+login,smartmed,33,2110.5844939957024
+login,total,33,2353.022996991058
+login,request,34,10.245008001220413
+login,proof,34,158.08423799899174
+login,token,34,41.62380000343546
+login,message,34,4.9893100003828295
+login,smartmed,34,2098.0485760010197
+login,total,34,2312.99093200505
+login,request,35,11.220528002013452
+login,proof,35,221.07261099881725
+login,token,35,58.519302001514006
+login,message,35,5.365529999835417
+login,smartmed,35,2102.09478699835
+login,total,35,2398.2727580005303
+login,request,36,9.760850996826775
+login,proof,36,179.60241999389837
+login,token,36,41.047932994842995
+login,message,36,4.894175996014383
+login,smartmed,36,2087.995374997263
+login,total,36,2323.3007549788454
+login,request,37,10.347171999455895
+login,proof,37,193.06925200362457
+login,token,37,36.12645399698522
+login,message,37,5.0703499946394
+login,smartmed,37,2093.325959998765
+login,total,37,2337.93918799347
+login,request,38,8.911884004191961
+login,proof,38,207.60381100262748
+login,token,38,55.24362599680899
+login,message,38,6.576416002644692
+login,smartmed,38,2091.3016720005544
+login,total,38,2369.6374090068275
+login,request,39,8.834161999402568
+login,proof,39,177.65787300595548
+login,token,39,38.352873001713306
+login,message,39,5.084179996629246
+login,smartmed,39,2085.3568160018767
+login,total,39,2315.2859040055773
+login,request,40,9.012816000904422
+login,proof,40,175.07867600215832
+login,token,40,48.659246996976435
+login,message,40,5.546565997065045
+login,smartmed,40,2105.002067000896
+login,total,40,2343.2993719980004
+login,request,41,10.76824999472592
+login,proof,41,207.07395800127415
+login,token,41,56.13543700019363
+login,message,41,6.568153999978676
+login,smartmed,41,2091.3617460028036
+login,total,41,2371.907544998976
+login,request,42,15.392779001558665
+login,proof,42,187.30988600145793
+login,token,42,42.24493799847551
+login,message,42,3.9642199990339577
+login,smartmed,42,2086.610001999361
+login,total,42,2335.521824999887
+login,request,43,12.796003000403289
+login,proof,43,196.26359600079013
+login,token,43,37.49998999410309
+login,message,43,5.861378995177802
+login,smartmed,43,2097.0799520000583
+login,total,43,2349.5009199905326
+login,request,44,11.508938994666096
+login,proof,44,222.75139100383967
+login,token,44,54.0186470025219
+login,message,44,6.026586001098622
+login,smartmed,44,2083.572038995044
+login,total,44,2377.87760199717
+login,request,45,9.260431004804559
+login,proof,45,185.4359270000714
+login,token,45,49.451020000560675
+login,message,45,4.256803993484937
+login,smartmed,45,2096.7619579969323
+login,total,45,2345.166139995854
+login,request,46,9.180642999126576
+login,proof,46,167.05480200471357
+login,token,46,44.75085699959891
+login,message,46,4.662980994908139
+login,smartmed,46,2089.5585809994373
+login,total,46,2315.2078639977844
+login,request,47,9.651558997575194
+login,proof,47,205.29350099968724
+login,token,47,58.281705001718365
+login,message,47,6.2195290011004545
+login,smartmed,47,2081.691891005903
+login,total,47,2361.1381850059843
+login,request,48,11.0220689966809
+login,proof,48,184.3848540011095
+login,token,48,36.907670997607056
+login,message,48,3.9400949972332455
+login,smartmed,48,2083.546080000815
+login,total,48,2319.8007689934457
+login,request,49,11.06886700290488
+login,proof,49,168.76840899931267
+login,token,49,40.79685599572258
+login,message,49,5.250830996374134
+login,smartmed,49,2099.5334289982566
+login,total,49,2325.418391992571
+login,request,50,8.169433000148274
+login,proof,50,218.0933119961992
+login,token,50,46.70766300114337
+login,message,50,4.441643999598455
+login,smartmed,50,2106.7855410001357
+login,total,50,2384.197592997225
+alone,"proof, license that cannot be revoked",1,120.74124800710706
+alone,"proof, license that cannot be revoked",2,96.55999999813503
+alone,"proof, license that cannot be revoked",3,97.89197799545946
+alone,"proof, license that cannot be revoked",4,104.61253699759254
+alone,"proof, license that cannot be revoked",5,96.95331900002202
+alone,"proof, license that cannot be revoked",6,97.76631400018232
+alone,"proof, license that cannot be revoked",7,98.29167599673383
+alone,"proof, license that cannot be revoked",8,101.96554000140168
+alone,"proof, license that cannot be revoked",9,95.13086899823975
+alone,"proof, license that cannot be revoked",10,104.68463100551162
+alone,"proof, license that cannot be revoked",11,95.41509699920425
+alone,"proof, license that cannot be revoked",12,108.59209900081623
+alone,"proof, license that cannot be revoked",13,96.46441199583933
+alone,"proof, license that cannot be revoked",14,95.40349600138143
+alone,"proof, license that cannot be revoked",15,105.41554600058589
+alone,"proof, license that cannot be revoked",16,103.0084550002357
+alone,"proof, license that cannot be revoked",17,100.64928000065265
+alone,"proof, license that cannot be revoked",18,98.57082400412764
+alone,"proof, license that cannot be revoked",19,102.30708100425545
+alone,"proof, license that cannot be revoked",20,108.45389600581257
+alone,"proof, license that cannot be revoked",21,97.2417930024676
+alone,"proof, license that cannot be revoked",22,100.38539100060007
+alone,"proof, license that cannot be revoked",23,102.43889199773548
+alone,"proof, license that cannot be revoked",24,92.1568439953262
+alone,"proof, license that cannot be revoked",25,100.90905800461769
+alone,"proof, license that cannot be revoked",26,113.59632499807049
+alone,"proof, license that cannot be revoked",27,155.3321249957662
+alone,"proof, license that cannot be revoked",28,96.12895800091792
+alone,"proof, license that cannot be revoked",29,101.21927699947264
+alone,"proof, license that cannot be revoked",30,102.74535699863918
+alone,"proof, license that cannot be revoked",31,106.46186499798205
+alone,"proof, license that cannot be revoked",32,103.10135500185424
+alone,"proof, license that cannot be revoked",33,102.63180299807573
+alone,"proof, license that cannot be revoked",34,109.0212339986465
+alone,"proof, license that cannot be revoked",35,101.79206800239626
+alone,"proof, license that cannot be revoked",36,105.27293299674056
+alone,"proof, license that cannot be revoked",37,102.23876400414156
+alone,"proof, license that cannot be revoked",38,101.21668200008571
+alone,"proof, license that cannot be revoked",39,105.09099999762839
+alone,"proof, license that cannot be revoked",40,104.23939199972665
+alone,"proof, license that cannot be revoked",41,95.46013100043638
+alone,"proof, license that cannot be revoked",42,108.89659899839899
+alone,"proof, license that cannot be revoked",43,97.23554700030945
+alone,"proof, license that cannot be revoked",44,98.31024099548813
+alone,"proof, license that cannot be revoked",45,103.27732699806802
+alone,"proof, license that cannot be revoked",46,93.92764199583326
+alone,"proof, license that cannot be revoked",47,95.32302799925674
+alone,"proof, license that cannot be revoked",48,103.28682199906325
+alone,"proof, license that cannot be revoked",49,102.04956000234233
+alone,"proof, license that cannot be revoked",50,98.666450001474
+alone,"proof, license checked for revocation",1,233.30396300298162
+alone,"proof, license checked for revocation",2,196.52861899521668
+alone,"proof, license checked for revocation",3,185.15494599705562
+alone,"proof, license checked for revocation",4,176.03510199842276
+alone,"proof, license checked for revocation",5,175.9012589973281
+alone,"proof, license checked for revocation",6,218.57257500232663
+alone,"proof, license checked for revocation",7,168.40029900049558
+alone,"proof, license checked for revocation",8,214.79416999500245
+alone,"proof, license checked for revocation",9,178.16569400019944
+alone,"proof, license checked for revocation",10,209.18393700412707
+alone,"proof, license checked for revocation",11,222.3613550013397
+alone,"proof, license checked for revocation",12,179.28696399758337
+alone,"proof, license checked for revocation",13,201.885417001904
+alone,"proof, license checked for revocation",14,192.04273400100647
+alone,"proof, license checked for revocation",15,172.3723830000381
+alone,"proof, license checked for revocation",16,230.989411000337
+alone,"proof, license checked for revocation",17,203.28307499585208
+alone,"proof, license checked for revocation",18,193.65197099978104
+alone,"proof, license checked for revocation",19,179.65736699989066
+alone,"proof, license checked for revocation",20,190.05749700590968
+alone,"proof, license checked for revocation",21,247.20940599945607
+alone,"proof, license checked for revocation",22,174.96227800438646
+alone,"proof, license checked for revocation",23,191.45402499998454
+alone,"proof, license checked for revocation",24,180.28253800002858
+alone,"proof, license checked for revocation",25,175.84335200081114
+alone,"proof, license checked for revocation",26,224.99316599714803
+alone,"proof, license checked for revocation",27,201.7741199961165
+alone,"proof, license checked for revocation",28,172.97141600283794
+alone,"proof, license checked for revocation",29,165.70411399879958
+alone,"proof, license checked for revocation",30,173.47288800374372
+alone,"proof, license checked for revocation",31,236.45913999644108
+alone,"proof, license checked for revocation",32,197.2285390002071
+alone,"proof, license checked for revocation",33,182.25103100121487
+alone,"proof, license checked for revocation",34,181.80993200076045
+alone,"proof, license checked for revocation",35,181.64964599418454
+alone,"proof, license checked for revocation",36,232.08246099966345
+alone,"proof, license checked for revocation",37,196.88691299961647
+alone,"proof, license checked for revocation",38,199.50458200037247
+alone,"proof, license checked for revocation",39,200.7206869966467
+alone,"proof, license checked for revocation",40,198.41664600244258
+alone,"proof, license checked for revocation",41,215.34567900380353
+alone,"proof, license checked for revocation",42,187.4402459943667
+alone,"proof, license checked for revocation",43,192.62665200221818
+alone,"proof, license checked for revocation",44,201.75874899723567
+alone,"proof, license checked for revocation",45,173.37538200081326
+alone,"proof, license checked for revocation",46,227.6464680035133
+alone,"proof, license checked for revocation",47,208.74131999880774
+alone,"proof, license checked for revocation",48,188.85761400451884
+alone,"proof, license checked for revocation",49,198.9315179962432
+alone,"proof, license checked for revocation",50,193.05634000193095
+alone,token with a password (before the SSI),1,26.69282600254519
+alone,token with a password (before the SSI),2,24.815274999127723
+alone,token with a password (before the SSI),3,23.623825996764936
+alone,token with a password (before the SSI),4,30.032273003598675
+alone,token with a password (before the SSI),5,22.616814996581525
+alone,token with a password (before the SSI),6,21.60528000240447
+alone,token with a password (before the SSI),7,21.95713399851229
+alone,token with a password (before the SSI),8,22.7000910017523
+alone,token with a password (before the SSI),9,22.53491799638141
+alone,token with a password (before the SSI),10,20.672890001151245
+alone,token with a password (before the SSI),11,21.643326996127144
+alone,token with a password (before the SSI),12,21.22346499527339
+alone,token with a password (before the SSI),13,21.668034001777414
+alone,token with a password (before the SSI),14,21.697158001188654
+alone,token with a password (before the SSI),15,21.52224899327848
+alone,token with a password (before the SSI),16,21.466949001478497
+alone,token with a password (before the SSI),17,20.29416100413073
+alone,token with a password (before the SSI),18,21.52806099911686
+alone,token with a password (before the SSI),19,21.505650998733472
+alone,token with a password (before the SSI),20,20.89021999563556
+alone,token with a password (before the SSI),21,21.02863499749219
+alone,token with a password (before the SSI),22,21.104020001075696
+alone,token with a password (before the SSI),23,21.49267599452287
+alone,token with a password (before the SSI),24,20.816606003791094
+alone,token with a password (before the SSI),25,20.60676199471345
+alone,token with a password (before the SSI),26,20.878778006590437
+alone,token with a password (before the SSI),27,21.908969996729866
+alone,token with a password (before the SSI),28,22.1318159965449
+alone,token with a password (before the SSI),29,21.343622996937484
+alone,token with a password (before the SSI),30,25.23304799979087
+alone,token with a password (before the SSI),31,22.11626700591296
+alone,token with a password (before the SSI),32,24.454213002172764
+alone,token with a password (before the SSI),33,22.917720998520963
+alone,token with a password (before the SSI),34,21.155816000828054
+alone,token with a password (before the SSI),35,20.36839699576376
+alone,token with a password (before the SSI),36,20.536721000098623
+alone,token with a password (before the SSI),37,20.822680999117438
+alone,token with a password (before the SSI),38,20.941257003869396
+alone,token with a password (before the SSI),39,20.242742997652385
+alone,token with a password (before the SSI),40,21.37981099804165
+alone,token with a password (before the SSI),41,22.264775005169213
+alone,token with a password (before the SSI),42,21.858451000298373
+alone,token with a password (before the SSI),43,22.24311499594478
+alone,token with a password (before the SSI),44,23.524930998974014
+alone,token with a password (before the SSI),45,21.705708997615147
+alone,token with a password (before the SSI),46,21.921343002759386
+alone,token with a password (before the SSI),47,21.281966000969987
+alone,token with a password (before the SSI),48,21.711105000576936
+alone,token with a password (before the SSI),49,22.22292799706338
+alone,token with a password (before the SSI),50,21.99740400101291
+alone,"smart contract, only read (query)",1,75.34576499892864
+alone,"smart contract, only read (query)",2,45.62329400505405
+alone,"smart contract, only read (query)",3,50.98583699873416
+alone,"smart contract, only read (query)",4,55.07960799877765
+alone,"smart contract, only read (query)",5,47.42258599435445
+alone,"smart contract, only read (query)",6,51.76385500089964
+alone,"smart contract, only read (query)",7,107.33304599853
+alone,"smart contract, only read (query)",8,51.1062219957239
+alone,"smart contract, only read (query)",9,51.07569200481521
+alone,"smart contract, only read (query)",10,52.170695998938754
+alone,"smart contract, only read (query)",11,51.228328004071955
+alone,"smart contract, only read (query)",12,45.49038900586311
+alone,"smart contract, only read (query)",13,45.111973995517474
+alone,"smart contract, only read (query)",14,45.70817000058014
+alone,"smart contract, only read (query)",15,54.706540002371185
+alone,"smart contract, only read (query)",16,44.80234400398331
+alone,"smart contract, only read (query)",17,46.51547800312983
+alone,"smart contract, only read (query)",18,48.39867899863748
+alone,"smart contract, only read (query)",19,46.84317499777535
+alone,"smart contract, only read (query)",20,46.62390499288449
+alone,"smart contract, only read (query)",21,46.793428002274595
+alone,"smart contract, only read (query)",22,52.09520800417522
+alone,"smart contract, only read (query)",23,49.64370599918766
+alone,"smart contract, only read (query)",24,46.76186800497817
+alone,"smart contract, only read (query)",25,47.003416999359615
+alone,"smart contract, only read (query)",26,46.189931003027596
+alone,"smart contract, only read (query)",27,50.1223259998369
+alone,"smart contract, only read (query)",28,49.3457100019441
+alone,"smart contract, only read (query)",29,50.52096700092079
+alone,"smart contract, only read (query)",30,50.02026700094575
+alone,"smart contract, only read (query)",31,50.61582600319525
+alone,"smart contract, only read (query)",32,45.356331997027155
+alone,"smart contract, only read (query)",33,50.460613005270716
+alone,"smart contract, only read (query)",34,45.9825229991111
+alone,"smart contract, only read (query)",35,45.13011300150538
+alone,"smart contract, only read (query)",36,52.367942000273615
+alone,"smart contract, only read (query)",37,50.978068000404164
+alone,"smart contract, only read (query)",38,50.079593995178584
+alone,"smart contract, only read (query)",39,46.71949000476161
+alone,"smart contract, only read (query)",40,45.7126339970273
+alone,"smart contract, only read (query)",41,48.50514300051145
+alone,"smart contract, only read (query)",42,46.656657999847084
+alone,"smart contract, only read (query)",43,44.90390599676175
+alone,"smart contract, only read (query)",44,44.56710999511415
+alone,"smart contract, only read (query)",45,47.34566799743334
+alone,"smart contract, only read (query)",46,49.04048300522845
+alone,"smart contract, only read (query)",47,51.357253003516234
+alone,"smart contract, only read (query)",48,44.901573994138744
+alone,"smart contract, only read (query)",49,43.131249003636185
+alone,"smart contract, only read (query)",50,49.003635002009105
+alone,"smart contract, written in a block (bridge)",1,2064.5132129939157
+alone,"smart contract, written in a block (bridge)",2,2077.471323995269
+alone,"smart contract, written in a block (bridge)",3,2072.403963000397
+alone,"smart contract, written in a block (bridge)",4,2073.3142599929124
+alone,"smart contract, written in a block (bridge)",5,2075.519890000578
+alone,"smart contract, written in a block (bridge)",6,2069.6342820010614
+alone,"smart contract, written in a block (bridge)",7,2064.311412999814
+alone,"smart contract, written in a block (bridge)",8,2070.709726998757
+alone,"smart contract, written in a block (bridge)",9,2070.680980999896
+alone,"smart contract, written in a block (bridge)",10,2063.4886650004773
+alone,"smart contract, written in a block (bridge)",11,2065.260342998954
+alone,"smart contract, written in a block (bridge)",12,2069.0097580009024
+alone,"smart contract, written in a block (bridge)",13,2067.698961996939
+alone,"smart contract, written in a block (bridge)",14,2062.6840730037657
+alone,"smart contract, written in a block (bridge)",15,2077.020315999107
+alone,"smart contract, written in a block (bridge)",16,2063.1475710033556
+alone,"smart contract, written in a block (bridge)",17,2078.318747000594
+alone,"smart contract, written in a block (bridge)",18,2069.584598997608
+alone,"smart contract, written in a block (bridge)",19,2072.5908739987062
+alone,"smart contract, written in a block (bridge)",20,2065.218078001635
+alone,"smart contract, written in a block (bridge)",21,2070.2593160021934
+alone,"smart contract, written in a block (bridge)",22,2062.5303909982904
+alone,"smart contract, written in a block (bridge)",23,2063.4331769979326
+alone,"smart contract, written in a block (bridge)",24,2067.5595969951246
+alone,"smart contract, written in a block (bridge)",25,2064.0682830053265
+alone,"smart contract, written in a block (bridge)",26,2076.218701004109
+alone,"smart contract, written in a block (bridge)",27,2071.979194006417
+alone,"smart contract, written in a block (bridge)",28,2073.4714349964634
+alone,"smart contract, written in a block (bridge)",29,2066.8125960000907
+alone,"smart contract, written in a block (bridge)",30,2075.597212999128
+alone,"smart contract, written in a block (bridge)",31,2066.7647259979276
+alone,"smart contract, written in a block (bridge)",32,2067.9338760019164
+alone,"smart contract, written in a block (bridge)",33,2068.856523001159
+alone,"smart contract, written in a block (bridge)",34,2070.868941002118
+alone,"smart contract, written in a block (bridge)",35,2070.590060997347
+alone,"smart contract, written in a block (bridge)",36,2067.373667996435
+alone,"smart contract, written in a block (bridge)",37,2067.145567998523
+alone,"smart contract, written in a block (bridge)",38,2077.1086900058435
+alone,"smart contract, written in a block (bridge)",39,2063.709131005453
+alone,"smart contract, written in a block (bridge)",40,2068.331090005813
+alone,"smart contract, written in a block (bridge)",41,2061.886768999102
+alone,"smart contract, written in a block (bridge)",42,2062.5308090020553
+alone,"smart contract, written in a block (bridge)",43,2067.6955270027975
+alone,"smart contract, written in a block (bridge)",44,2076.6020310038584
+alone,"smart contract, written in a block (bridge)",45,2069.5772519975435
+alone,"smart contract, written in a block (bridge)",46,2065.3887130029034
+alone,"smart contract, written in a block (bridge)",47,2061.441645004379
+alone,"smart contract, written in a block (bridge)",48,2088.2905999969807
+alone,"smart contract, written in a block (bridge)",49,2058.494466000411
+alone,"smart contract, written in a block (bridge)",50,2063.468633998127

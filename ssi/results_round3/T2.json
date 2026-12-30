@@ -1,0 +1,143 @@
+{
+  "title": "T2 - Latency",
+  "date": "2026-12-28 19:55",
+  "checks": [
+    [
+      "logins that ended well",
+      "50",
+      "50"
+    ]
+  ],
+  "tables": [
+    [
+      "One complete login",
+      [
+        "step",
+        "n",
+        "mean (ms)",
+        "sd",
+        "95% CI (+/-)",
+        "median",
+        "p95"
+      ],
+      [
+        [
+          "request",
+          50,
+          10.3,
+          1.5,
+          0.4,
+          10.2,
+          12.8
+        ],
+        [
+          "proof",
+          50,
+          189,
+          19.3,
+          5.5,
+          186,
+          223
+        ],
+        [
+          "token",
+          50,
+          48,
+          7.9,
+          2.3,
+          47,
+          61
+        ],
+        [
+          "message",
+          50,
+          5.3,
+          1.1,
+          0.3,
+          5.2,
+          7.2
+        ],
+        [
+          "smartmed",
+          50,
+          2094,
+          8.9,
+          2.5,
+          2092,
+          2111
+        ],
+        [
+          "total",
+          50,
+          2347,
+          27,
+          7.7,
+          2343,
+          2387
+        ]
+      ]
+    ],
+    [
+      "Single parts",
+      [
+        "part",
+        "n",
+        "mean (ms)",
+        "sd",
+        "95% CI (+/-)",
+        "median",
+        "p95"
+      ],
+      [
+        [
+          "proof, license that cannot be revoked",
+          50,
+          103,
+          9.3,
+          2.6,
+          102,
+          114
+        ],
+        [
+          "proof, license checked for revocation",
+          50,
+          197,
+          20,
+          5.7,
+          193,
+          233
+        ],
+        [
+          "token with a password (before the SSI)",
+          50,
+          22,
+          1.7,
+          0.5,
+          22,
+          25
+        ],
+        [
+          "smart contract, only read (query)",
+          50,
+          50,
+          9.5,
+          2.7,
+          48,
+          55
+        ],
+        [
+          "smart contract, written in a block (bridge)",
+          50,
+          2069,
+          5.7,
+          1.6,
+          2068,
+          2077
+        ]
+      ]
+    ]
+  ],
+  "notes": [
+    "the SSI part (all but SmartMed) is 11% of a login"
+  ]
+}

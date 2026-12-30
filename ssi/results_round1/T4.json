@@ -1,0 +1,131 @@
+{
+  "title": "T4 - Traceability",
+  "date": "2026-12-28 19:05",
+  "checks": [
+    [
+      "transactions written",
+      "10",
+      "10"
+    ],
+    [
+      "blockchain and SmartMed say the same",
+      "yes",
+      "yes"
+    ],
+    [
+      "all valid and signed by two organizations",
+      "yes",
+      "yes"
+    ],
+    [
+      "Org1 and Org2 have the same chain",
+      "yes",
+      "yes"
+    ],
+    [
+      "personal data on the Indy ledger",
+      "0",
+      "0"
+    ]
+  ],
+  "tables": [
+    [
+      "What the blockchain remembers",
+      [
+        "block",
+        "email",
+        "decision",
+        "event",
+        "signatures",
+        "state"
+      ],
+      [
+        [
+          378,
+          "medico@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted",
+          2,
+          "VALID"
+        ],
+        [
+          379,
+          "ospite@example.com",
+          "false",
+          "pepAccessDenied",
+          2,
+          "VALID"
+        ],
+        [
+          380,
+          "medico@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted",
+          2,
+          "VALID"
+        ],
+        [
+          381,
+          "ospite@example.com",
+          "false",
+          "pepAccessDenied",
+          2,
+          "VALID"
+        ],
+        [
+          382,
+          "medico@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted",
+          2,
+          "VALID"
+        ],
+        [
+          383,
+          "ospite@example.com",
+          "false",
+          "pepAccessDenied",
+          2,
+          "VALID"
+        ],
+        [
+          384,
+          "medico@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted",
+          2,
+          "VALID"
+        ],
+        [
+          385,
+          "ospite@example.com",
+          "false",
+          "pepAccessDenied",
+          2,
+          "VALID"
+        ],
+        [
+          386,
+          "medico@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted",
+          2,
+          "VALID"
+        ],
+        [
+          387,
+          "ospite@example.com",
+          "false",
+          "pepAccessDenied",
+          2,
+          "VALID"
+        ]
+      ]
+    ]
+  ],
+  "notes": [
+    "transactions read on the Indy ledger: 37",
+    "Fabric transactions with the email in clear: 10 of 10",
+    "blocks 378-387 of mychannel are in blocks.csv"
+  ]
+}

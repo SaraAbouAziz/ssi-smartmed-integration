@@ -1,0 +1,96 @@
+{
+  "title": "T6 - Security",
+  "date": "2026-12-28 19:50",
+  "checks": [
+    [
+      "medico@midiacom.uff.br",
+      "200",
+      "200"
+    ],
+    [
+      "nessuno@midiacom.uff.br",
+      "no token",
+      "no token"
+    ],
+    [
+      "ospite@example.com",
+      "403",
+      "403"
+    ],
+    [
+      "only the secret",
+      "403",
+      "403"
+    ],
+    [
+      "token of another user",
+      "no token",
+      "no token"
+    ],
+    [
+      "list of the users",
+      "403",
+      "403"
+    ],
+    [
+      "password of the doctor",
+      "no token",
+      "no token"
+    ],
+    [
+      "invented proof",
+      "no token",
+      "no token"
+    ],
+    [
+      "proof used twice",
+      "no token",
+      "no token"
+    ],
+    [
+      "false license",
+      "no token",
+      "no token"
+    ],
+    [
+      "old proof",
+      "no token",
+      "no token"
+    ],
+    [
+      "password in the browser",
+      "no token",
+      "no token"
+    ],
+    [
+      "password with another client",
+      "403",
+      "403"
+    ],
+    [
+      "token without a new proof",
+      "no token",
+      "no token"
+    ],
+    [
+      "changed token",
+      "401",
+      "401"
+    ],
+    [
+      "tokens given by one proof",
+      "1 1 1 1 1",
+      "1 1 1 1 1"
+    ],
+    [
+      "services visible from outside",
+      "none",
+      "none"
+    ]
+  ],
+  "tables": [],
+  "notes": [
+    "before closing the browser login, the stolen password gave: 200",
+    "before closing the refresh tokens, a second token without a proof: GOT A TOKEN"
+  ]
+}

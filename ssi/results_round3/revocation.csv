@@ -1,0 +1,11 @@
+turn,issue_ms,revoke_ms,refused_login_ms,result
+1,184,108,227,no token
+2,184,2577,243,no token
+3,244,2583,211,no token
+4,210,2554,226,no token
+5,185,2551,207,no token
+6,182,2617,228,no token
+7,180,2587,204,no token
+8,192,2620,250,no token
+9,182,2554,194,no token
+10,188,2630,240,no token

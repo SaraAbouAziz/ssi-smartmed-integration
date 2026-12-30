@@ -1,0 +1,65 @@
+{
+  "title": "Test environment",
+  "date": "2026-12-28 19:48",
+  "checks": [],
+  "tables": [
+    [
+      "Machine and versions",
+      [
+        "item",
+        "value"
+      ],
+      [
+        [
+          "CPU",
+          "12th Gen Intel(R) Core(TM) i7-12700H, 4 cores"
+        ],
+        [
+          "RAM",
+          "7.7 GB"
+        ],
+        [
+          "Linux kernel",
+          "6.8.0-50-generic"
+        ],
+        [
+          "Docker",
+          "27.4.0"
+        ],
+        [
+          "ACA-Py",
+          "1.6.3"
+        ],
+        [
+          "VON Network",
+          "commit 362e193"
+        ],
+        [
+          "SmartMed",
+          "commit f8d1d13"
+        ],
+        [
+          "Fabric",
+          "v2.5.12"
+        ],
+        [
+          "Fabric BatchTimeout",
+          "2s"
+        ],
+        [
+          "Fabric MaxMessageCount",
+          "10"
+        ],
+        [
+          "Keycloak",
+          "21.1.2"
+        ],
+        [
+          "Access token lifetime",
+          "300 s"
+        ]
+      ]
+    ]
+  ],
+  "notes": []
+}

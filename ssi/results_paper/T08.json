@@ -1,0 +1,149 @@
+{
+  "title": "T8 - Read, send or write?",
+  "date": "2026-12-28 20:18",
+  "checks": [
+    [
+      "read: answers that say yes",
+      "2000",
+      "2000"
+    ],
+    [
+      "read: transactions on the blockchain",
+      "0",
+      "0"
+    ],
+    [
+      "send: answers that say yes",
+      "2000",
+      "2000"
+    ],
+    [
+      "send: transactions on the blockchain",
+      "2005",
+      "2005"
+    ],
+    [
+      "write: answers that say yes",
+      "60",
+      "60"
+    ],
+    [
+      "write: transactions on the blockchain",
+      "61",
+      "61"
+    ]
+  ],
+  "tables": [
+    [
+      "Three ways to ask the smart contract",
+      [
+        "way",
+        "measured at",
+        "n",
+        "mean (ms)",
+        "sd",
+        "95% CI (+/-)",
+        "median",
+        "p95"
+      ],
+      [
+        [
+          "only read",
+          "Fabric",
+          1000,
+          1.4,
+          0.3,
+          0.0,
+          1.3,
+          2.1
+        ],
+        [
+          "only read",
+          "bridge",
+          1000,
+          1.9,
+          0.4,
+          0.0,
+          1.7,
+          2.7
+        ],
+        [
+          "only read",
+          "SmartMed",
+          1000,
+          12.1,
+          1.7,
+          0.1,
+          11.6,
+          15.2
+        ],
+        [
+          "sent, no wait for the block",
+          "Fabric",
+          1000,
+          5.2,
+          1.8,
+          0.1,
+          4.5,
+          9.0
+        ],
+        [
+          "sent, no wait for the block",
+          "bridge",
+          1000,
+          6.0,
+          2.0,
+          0.1,
+          5.3,
+          10.0
+        ],
+        [
+          "sent, no wait for the block",
+          "SmartMed",
+          1000,
+          16.0,
+          3.2,
+          0.2,
+          15.4,
+          20
+        ],
+        [
+          "written in a block",
+          "Fabric",
+          30,
+          2019,
+          5.9,
+          2.2,
+          2018,
+          2030
+        ],
+        [
+          "written in a block",
+          "bridge",
+          30,
+          2020,
+          5.8,
+          2.2,
+          2020,
+          2031
+        ],
+        [
+          "written in a block",
+          "SmartMed",
+          30,
+          2030,
+          6.7,
+          2.5,
+          2028,
+          2043
+        ]
+      ]
+    ]
+  ],
+  "notes": [
+    "the article of the colleagues says about 13 ms, with 1000 requests in a row on the same test network",
+    "only read: SmartMed answers in 11.6 ms (median), Fabric alone in 1.3 ms",
+    "sent, no wait for the block: SmartMed answers in 15.4 ms (median), Fabric alone in 4.5 ms",
+    "written in a block: SmartMed answers in 2028 ms (median), Fabric alone in 2018 ms"
+  ]
+}

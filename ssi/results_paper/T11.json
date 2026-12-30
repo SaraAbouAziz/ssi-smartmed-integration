@@ -1,0 +1,235 @@
+{
+  "title": "T11 - A code instead of the email",
+  "date": "2026-12-28 20:41",
+  "checks": [
+    [
+      "email: answers of SmartMed",
+      "200 403",
+      "200 403"
+    ],
+    [
+      "email: same decisions on the blockchain",
+      "yes",
+      "yes"
+    ],
+    [
+      "email: transactions with an email in clear",
+      "10",
+      "10"
+    ],
+    [
+      "code: answers of SmartMed",
+      "200 403",
+      "200 403"
+    ],
+    [
+      "code: same decisions on the blockchain",
+      "yes",
+      "yes"
+    ],
+    [
+      "code: transactions with an email in clear",
+      "0",
+      "0"
+    ],
+    [
+      "with the key, the hospital finds the accesses of the doctor",
+      "5",
+      "5"
+    ],
+    [
+      "without the key, names found with the list of the doctors",
+      "0",
+      "0"
+    ]
+  ],
+  "tables": [
+    [
+      "Time of one read, with the email and with the code",
+      [
+        "on the blockchain",
+        "n",
+        "mean (ms)",
+        "sd",
+        "95% CI (+/-)",
+        "median",
+        "p95"
+      ],
+      [
+        [
+          "email",
+          1000,
+          1.6,
+          0.5,
+          0.0,
+          1.4,
+          2.6
+        ],
+        [
+          "code",
+          1000,
+          1.3,
+          0.4,
+          0.0,
+          1.2,
+          2.0
+        ]
+      ]
+    ],
+    [
+      "What the blockchain remembers now",
+      [
+        "version",
+        "block",
+        "who",
+        "decision",
+        "event"
+      ],
+      [
+        [
+          "email",
+          4807,
+          "medico@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted"
+        ],
+        [
+          "email",
+          4808,
+          "ospite@example.com",
+          "false",
+          "pepAccessDenied"
+        ],
+        [
+          "email",
+          4809,
+          "medico@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted"
+        ],
+        [
+          "email",
+          4810,
+          "ospite@example.com",
+          "false",
+          "pepAccessDenied"
+        ],
+        [
+          "email",
+          4811,
+          "medico@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted"
+        ],
+        [
+          "email",
+          4812,
+          "ospite@example.com",
+          "false",
+          "pepAccessDenied"
+        ],
+        [
+          "email",
+          4813,
+          "medico@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted"
+        ],
+        [
+          "email",
+          4814,
+          "ospite@example.com",
+          "false",
+          "pepAccessDenied"
+        ],
+        [
+          "email",
+          4815,
+          "medico@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted"
+        ],
+        [
+          "email",
+          4816,
+          "ospite@example.com",
+          "false",
+          "pepAccessDenied"
+        ],
+        [
+          "code",
+          4822,
+          "381e36c415b5ca41@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted"
+        ],
+        [
+          "code",
+          4823,
+          "3527ab319b1ea65d@example.com",
+          "false",
+          "pepAccessDenied"
+        ],
+        [
+          "code",
+          4824,
+          "381e36c415b5ca41@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted"
+        ],
+        [
+          "code",
+          4825,
+          "3527ab319b1ea65d@example.com",
+          "false",
+          "pepAccessDenied"
+        ],
+        [
+          "code",
+          4826,
+          "381e36c415b5ca41@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted"
+        ],
+        [
+          "code",
+          4827,
+          "3527ab319b1ea65d@example.com",
+          "false",
+          "pepAccessDenied"
+        ],
+        [
+          "code",
+          4828,
+          "381e36c415b5ca41@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted"
+        ],
+        [
+          "code",
+          4829,
+          "3527ab319b1ea65d@example.com",
+          "false",
+          "pepAccessDenied"
+        ],
+        [
+          "code",
+          4830,
+          "381e36c415b5ca41@midiacom.uff.br",
+          "true",
+          "pepAccessPermitted"
+        ],
+        [
+          "code",
+          4831,
+          "3527ab319b1ea65d@example.com",
+          "false",
+          "pepAccessDenied"
+        ]
+      ]
+    ]
+  ],
+  "notes": [
+    "the code costs -0.3 ms, on a read of 1.6 ms"
+  ]
+}

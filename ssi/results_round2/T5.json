@@ -1,0 +1,99 @@
+{
+  "title": "T5 - Revocation",
+  "date": "2026-12-28 19:27",
+  "checks": [
+    [
+      "license without a Keycloak user",
+      "no token",
+      "no token"
+    ],
+    [
+      "license and Keycloak user",
+      "200",
+      "200"
+    ],
+    [
+      "disabled Keycloak user",
+      "no token",
+      "no token"
+    ],
+    [
+      "revoked license",
+      "no token",
+      "no token"
+    ],
+    [
+      "proof made before the revocation",
+      "no token",
+      "no token"
+    ],
+    [
+      "revocation not asked",
+      "no token",
+      "no token"
+    ],
+    [
+      "old list of the revocations",
+      "no token",
+      "no token"
+    ],
+    [
+      "new license after the revocation",
+      "200",
+      "200"
+    ],
+    [
+      "refused right after a revocation",
+      "10 of 10",
+      "10 of 10"
+    ]
+  ],
+  "tables": [
+    [
+      "Times of the revocation",
+      [
+        "step",
+        "n",
+        "mean (ms)",
+        "sd",
+        "95% CI (+/-)",
+        "median",
+        "p95"
+      ],
+      [
+        [
+          "issue a license",
+          10,
+          182,
+          2.3,
+          1.6,
+          182,
+          186
+        ],
+        [
+          "revoke and publish on the ledger",
+          10,
+          2348,
+          794,
+          568,
+          2600,
+          2639
+        ],
+        [
+          "login refused after the revocation",
+          10,
+          219,
+          18.6,
+          13.3,
+          220,
+          252
+        ]
+      ]
+    ]
+  ],
+  "notes": [
+    "revocation not asked: the Verifier says verified = true",
+    "old list of the revocations: the Verifier says verified = true",
+    "token given before the revocation, used after it: 200"
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "title": "T10 - Far machines",
+  "date": "2026-12-28 21:52",
+  "checks": [
+    [
+      "nobody is far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "the doctor is 50 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "the doctor is 50 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "the doctor is 100 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "the doctor is 100 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "the doctor is 200 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "the doctor is 200 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "the Indy ledger is 50 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "the Indy ledger is 50 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "the Indy ledger is 100 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "the Indy ledger is 100 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "the Indy ledger is 200 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "the Indy ledger is 200 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "the second organization is 50 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "the second organization is 50 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "the second organization is 100 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "the second organization is 100 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "the second organization is 200 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "the second organization is 200 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "everybody is 50 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "everybody is 50 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "everybody is 100 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "everybody is 100 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "everybody is 200 ms far, the delay is real",
+      "yes",
+      "yes"
+    ],
+    [
+      "everybody is 200 ms far, logins that ended well",
+      "15",
+      "15"
+    ],
+    [
+      "Indy nodes that are listening, at the end",
+      "4",
+      "4"
+    ]
+  ],
+  "tables": [
+    [
+      "Mean time of a login (ms), for each distance",
+      [
+        "who is far",
+        "round trip (ms)",
+        "request",
+        "proof",
+        "token",
+        "message",
+        "smartmed",
+        "total"
+      ],
+      [
+        [
+          "nobody",
+          0,
+          11,
+          204,
+          46,
+          5,
+          2093,
+          2359
+        ],
+        [
+          "the doctor",
+          50,
+          9,
+          563,
+          43,
+          5,
+          2087,
+          2707
+        ],
+        [
+          "the doctor",
+          100,
+          11,
+          1009,
+          45,
+          5,
+          2089,
+          3159
+        ],
+        [
+          "the doctor",
+          200,
+          10,
+          1697,
+          41,
+          4,
+          2084,
+          3836
+        ],
+        [
+          "the Indy ledger",
+          50,
+          11,
+          726,
+          263,
+          5,
+          2088,
+          3093
+        ],
+        [
+          "the Indy ledger",
+          100,
+          10,
+          1314,
+          483,
+          5,
+          2086,
+          3897
+        ],
+        [
+          "the Indy ledger",
+          200,
+          9,
+          4244,
+          1248,
+          5,
+          2085,
+          7590
+        ],
+        [
+          "the second organization",
+          50,
+          10,
+          192,
+          43,
+          4,
+          2538,
+          2786
+        ],
+        [
+          "the second organization",
+          100,
+          10,
+          190,
+          43,
+          4,
+          2982,
+          3230
+        ],
+        [
+          "the second organization",
+          200,
+          11,
+          201,
+          43,
+          4,
+          3883,
+          4143
+        ],
+        [
+          "everybody",
+          50,
+          11,
+          1142,
+          243,
+          5,
+          2539,
+          3940
+        ],
+        [
+          "everybody",
+          100,
+          10,
+          3169,
+          646,
+          5,
+          2985,
+          6817
+        ],
+        [
+          "everybody",
+          200,
+          11,
+          6726,
+          1247,
+          5,
+          3891,
+          11879
+        ]
+      ]
+    ],
+    [
+      "How many times a login pays the distance",
+      [
+        "who is far",
+        "request",
+        "proof",
+        "token",
+        "message",
+        "smartmed",
+        "total"
+      ],
+      [
+        [
+          "the doctor",
+          "0.0",
+          "7.5",
+          "0.0",
+          "0.0",
+          "0.0",
+          "7.5"
+        ],
+        [
+          "the Indy ledger",
+          "0.0",
+          "20.5",
+          "6.1",
+          "0.0",
+          "0.0",
+          "26.5"
+        ],
+        [
+          "the second organization",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0",
+          "9.0",
+          "8.9"
+        ],
+        [
+          "everybody",
+          "0.0",
+          "33.6",
+          "6.2",
+          "0.0",
+          "9.0",
+          "48.8"
+        ]
+      ]
+    ]
+  ],
+  "notes": []
+}

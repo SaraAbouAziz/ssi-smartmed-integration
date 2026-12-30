@@ -1,0 +1,184 @@
+{
+  "title": "T7 - Shorter waits of Fabric",
+  "date": "2026-12-28 20:14",
+  "checks": [
+    [
+      "wait written on the channel, 2s",
+      "2s",
+      "2s"
+    ],
+    [
+      "logins that ended well, 2s",
+      "20",
+      "20"
+    ],
+    [
+      "wait written on the channel, 1s",
+      "1s",
+      "1s"
+    ],
+    [
+      "logins that ended well, 1s",
+      "20",
+      "20"
+    ],
+    [
+      "wait written on the channel, 500ms",
+      "500ms",
+      "500ms"
+    ],
+    [
+      "logins that ended well, 500ms",
+      "20",
+      "20"
+    ],
+    [
+      "wait written on the channel, 250ms",
+      "250ms",
+      "250ms"
+    ],
+    [
+      "logins that ended well, 250ms",
+      "20",
+      "20"
+    ],
+    [
+      "errors with 5 apps",
+      "0",
+      "0"
+    ],
+    [
+      "wait written on the channel, at the end",
+      "2s",
+      "2s"
+    ]
+  ],
+  "tables": [
+    [
+      "One login, for each wait",
+      [
+        "wait",
+        "n",
+        "mean (ms)",
+        "sd",
+        "95% CI (+/-)",
+        "SSI + Keycloak (ms)",
+        "SmartMed (ms)",
+        "SSI share",
+        "predicted (ms)",
+        "difference"
+      ],
+      [
+        [
+          "2s",
+          20,
+          2350,
+          20.0,
+          9.3,
+          255,
+          2095,
+          "11%",
+          2350,
+          "+0.0%"
+        ],
+        [
+          "1s",
+          20,
+          1333,
+          24,
+          11.4,
+          244,
+          1089,
+          "18%",
+          1350,
+          "-1.3%"
+        ],
+        [
+          "500ms",
+          20,
+          833,
+          19.3,
+          9.0,
+          242,
+          590,
+          "29%",
+          850,
+          "-2.0%"
+        ],
+        [
+          "250ms",
+          20,
+          573,
+          21,
+          10.0,
+          238,
+          335,
+          "42%",
+          600,
+          "-4.5%"
+        ]
+      ]
+    ],
+    [
+      "Five apps together, for each wait",
+      [
+        "wait",
+        "requests",
+        "errors",
+        "per second",
+        "mean (ms)",
+        "p95",
+        "blocks",
+        "decisions in a block",
+        "KB for each decision"
+      ],
+      [
+        [
+          "2s",
+          70,
+          0,
+          "2.32",
+          2150,
+          2178,
+          14,
+          "5.0",
+          "4.2"
+        ],
+        [
+          "1s",
+          135,
+          0,
+          "4.37",
+          1145,
+          1184,
+          27,
+          "5.0",
+          "4.2"
+        ],
+        [
+          "500ms",
+          240,
+          0,
+          "7.86",
+          636,
+          654,
+          48,
+          "5.0",
+          "4.2"
+        ],
+        [
+          "250ms",
+          395,
+          0,
+          "13.04",
+          383,
+          403,
+          79,
+          "5.0",
+          "4.2"
+        ]
+      ]
+    ]
+  ],
+  "notes": []
+}

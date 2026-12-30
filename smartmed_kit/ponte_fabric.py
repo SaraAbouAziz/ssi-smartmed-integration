@@ -98,4 +98,5 @@ if __name__ == "__main__":
         if not percorso.exists():
             raise SystemExit(f"Manca {percorso}: la rete Fabric e' avviata?")
     print(f"[ponte] in ascolto su http://localhost:{PORTA}/verifyEmail", flush=True)
+    ThreadingHTTPServer.request_queue_size = 128  # quante connessioni possono aspettare (prima 5)
     ThreadingHTTPServer(("127.0.0.1", PORTA), Ponte).serve_forever()
